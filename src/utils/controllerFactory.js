@@ -51,7 +51,10 @@ function createDelete(service, resourceName) {
       if (!item) {
         return notFound(res, resourceName);
       }
-      await service.delete(id);
+      const deleted = await service.delete(id);
+      if (!deleted) {
+        return serverError(res, new Error(`Failed to delete ${resourceName} with id ${id}`), `deleting ${resourceName}`);
+      }
       return success(res, undefined, { message: `${resourceName} deleted successfully` });
     } catch (err) {
       return serverError(res, err, `deleting ${resourceName}`);

@@ -32,6 +32,9 @@ async function createOrder(req, res) {
         if (!isPositiveInteger(item.quantity)) {
           errors.push(`Item ${index + 1}: quantity must be at least 1`);
         }
+        if (item.price === undefined || item.price === null || isNaN(item.price) || Number(item.price) < 0) {
+          errors.push(`Item ${index + 1}: price must be a non-negative number`);
+        }
       });
     }
 
@@ -39,7 +42,7 @@ async function createOrder(req, res) {
       return validationError(res, errors.join(', '));
     }
 
-    const totalAmount = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const totalAmount = items.reduce((sum, item) => sum + (Number(item.price) * Number(item.quantity)), 0);
 
     const order = await orderService.create({
       userId: parseInt(userId),
