@@ -3,9 +3,11 @@
  * Eliminates duplicated page/limit/offset calculation across controllers.
  */
 
+const MAX_LIMIT = 100;
+
 function parsePaginationParams(query) {
-  const page = parseInt(query.page) || 1;
-  const limit = parseInt(query.limit) || 10;
+  const page = Math.max(1, parseInt(query.page) || 1);
+  const limit = Math.min(Math.max(1, parseInt(query.limit) || 10), MAX_LIMIT);
   const offset = (page - 1) * limit;
   return { page, limit, offset };
 }
