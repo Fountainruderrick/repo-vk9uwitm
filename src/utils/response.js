@@ -35,8 +35,8 @@ function conflict(res, message) {
 }
 
 function serverError(res, err, context) {
-  console.error(`Error ${context}:`, err.message);
-  return error(res, { status: 500, error: 'Internal server error', message: err.message });
+  console.error(`Error ${context}:`, err.stack || err.message);
+  return error(res, { status: 500, error: 'Internal server error', message: `An error occurred while ${context}` });
 }
 
 module.exports = { success, created, error, validationError, notFound, conflict, serverError };
